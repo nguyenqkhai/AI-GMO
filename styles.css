@@ -1,0 +1,589 @@
+/* ============================================
+   Authentication Pages — Global Styles
+   ============================================ */
+
+/* --- Google Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* --- CSS Custom Properties (Design Tokens) --- */
+:root {
+  /* Colors */
+  --color-primary: #6B7F4E;
+  --color-primary-hover: #566840;
+  --color-primary-active: #465536;
+  --color-bg: #EDEDED;
+  --color-card: rgba(255, 255, 255, 0.85);
+  --color-card-solid: #FFFFFF;
+  --color-input-border: #E2E8F0;
+  --color-input-focus: #4A90D9;
+  --color-input-valid: #38A169;
+  --color-input-error: #E53E3E;
+  --color-text-primary: #1A202C;
+  --color-text-secondary: #4A5568;
+  --color-text-muted: #718096;
+  --color-text-link: #2B6CB0;
+  --color-logo: #1A202C;
+  --color-social-border: #E2E8F0;
+  --color-social-hover: #F7FAFC;
+  --color-overlay: rgba(0, 0, 0, 0.03);
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.8125rem;  /* 13px */
+  --font-size-base: 0.875rem; /* 14px */
+  --font-size-md: 1rem;       /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.5rem;     /* 24px */
+  --font-size-2xl: 2rem;      /* 32px */
+  --font-size-3xl: 2.5rem;    /* 40px */
+
+  /* Spacing (8px system) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 50%;
+
+  /* Shadows */
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-input: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-button: 0 4px 14px rgba(107, 127, 78, 0.3);
+  --shadow-button-hover: 0 6px 20px rgba(107, 127, 78, 0.45);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.4s ease;
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  outline: none;
+}
+
+input {
+  font-family: inherit;
+  outline: none;
+  border: none;
+}
+
+/* ============================================
+   Main Layout (Split Screen)
+   ============================================ */
+.auth-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Left Panel: Background Image --- */
+.auth-hero {
+  position: relative;
+  width: 55%;
+  min-height: 100%;
+  background-image: url('./source/background.jpg');
+  background-size: cover;
+  background-position: center left;
+  background-repeat: no-repeat;
+}
+
+/* Subtle overlay for depth */
+.auth-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.02) 0%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  pointer-events: none;
+}
+
+/* Logo */
+.logo {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-8);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.logo-text {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-logo);
+  letter-spacing: 0.02em;
+}
+
+.logo-line {
+  width: 1.5px;
+  height: 80px;
+  background-color: var(--color-text-muted);
+  opacity: 0.4;
+}
+
+/* --- Right Panel: Form Area --- */
+.auth-form-panel {
+  position: relative;
+  width: 45%;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-10);
+  /* Background continuation */
+  background-image: url('./source/background.jpg');
+  background-size: cover;
+  background-position: center right;
+}
+
+/* ============================================
+   Form Card (Glassmorphism)
+   ============================================ */
+.form-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: var(--space-10) var(--space-10) var(--space-8);
+  background: var(--color-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+
+  /* Fade-in animation */
+  animation: fadeInUp 0.6s var(--transition-slow) both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Form Header
+   ============================================ */
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-8);
+}
+
+.form-header-left {
+  flex: 1;
+}
+
+.form-subtitle {
+  font-size: var(--font-size-md);
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-1);
+}
+
+.form-subtitle .brand {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-style: italic;
+}
+
+.form-title {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.form-header-right {
+  text-align: right;
+  padding-top: var(--space-1);
+}
+
+.form-header-right .switch-text {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  display: block;
+  line-height: 1.4;
+}
+
+.form-header-right .switch-link {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-link);
+  font-weight: 600;
+  transition: color var(--transition-fast);
+  cursor: pointer;
+}
+
+.form-header-right .switch-link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* ============================================
+   Social Login Buttons (Sign In only)
+   ============================================ */
+.social-login {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.btn-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 44px;
+  border-radius: var(--radius-xl);
+  border: 1.5px solid var(--color-social-border);
+  background: var(--color-card-solid);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.btn-social:hover {
+  background: var(--color-social-hover);
+  border-color: #CBD5E0;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.btn-social:active {
+  transform: translateY(0);
+}
+
+.btn-social-google {
+  flex: 1;
+  padding: 0 var(--space-5);
+}
+
+.btn-social-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.btn-social svg,
+.btn-social img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   Input Groups
+   ============================================ */
+.input-group {
+  margin-bottom: var(--space-5);
+  position: relative;
+}
+
+.input-group label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper input {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--space-4);
+  padding-left: var(--space-4);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background: var(--color-card-solid);
+  border: 1.5px solid var(--color-input-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-input);
+  transition: all var(--transition-base);
+}
+
+.input-wrapper input::placeholder {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+/* Focus State */
+.input-wrapper input:focus {
+  border-color: var(--color-input-focus);
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.12);
+}
+
+/* Valid State */
+.input-wrapper input.valid {
+  border-color: var(--color-input-valid);
+}
+
+/* Error State */
+.input-wrapper input.error {
+  border-color: var(--color-input-error);
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.08);
+}
+
+/* Validation error message */
+.error-message {
+  display: none;
+  font-size: var(--font-size-xs);
+  color: var(--color-input-error);
+  margin-top: var(--space-1);
+  padding-left: var(--space-1);
+  line-height: 1.4;
+  animation: shakeIn 0.3s ease;
+}
+
+.error-message.visible {
+  display: block;
+}
+
+@keyframes shakeIn {
+  0% { transform: translateX(-4px); opacity: 0; }
+  50% { transform: translateX(2px); }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+/* --- Two-column inputs row --- */
+.input-row {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.input-row .input-group {
+  flex: 1;
+}
+
+/* --- Password toggle --- */
+.password-toggle {
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  transition: color var(--transition-fast);
+}
+
+.password-toggle:hover {
+  color: var(--color-text-secondary);
+}
+
+/* --- Forgot Password Link --- */
+.forgot-password {
+  display: block;
+  text-align: right;
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  color: var(--color-text-link);
+  margin-top: calc(-1 * var(--space-2));
+  margin-bottom: var(--space-6);
+  transition: color var(--transition-fast);
+}
+
+.forgot-password:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* ============================================
+   Submit Button
+   ============================================ */
+.btn-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55%;
+  margin-left: auto;
+  height: 48px;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--color-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-button);
+  transition: all var(--transition-base);
+  letter-spacing: 0.02em;
+  margin-top: var(--space-4);
+}
+
+.btn-submit:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  box-shadow: var(--shadow-button-hover);
+  transform: translateY(-2px);
+}
+
+.btn-submit:active:not(:disabled) {
+  background: var(--color-primary-active);
+  transform: translateY(0);
+  box-shadow: var(--shadow-button);
+}
+
+.btn-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ============================================
+   Form Views — Show/Hide Toggle
+   ============================================ */
+.form-view {
+  display: none;
+}
+
+.form-view.active {
+  display: block;
+  animation: fadeInUp 0.5s ease both;
+}
+
+/* ============================================
+   Responsive — Mobile (< 768px)
+   ============================================ */
+@media (max-width: 768px) {
+  .auth-container {
+    flex-direction: column;
+  }
+
+  .auth-hero {
+    display: none;
+  }
+
+  .auth-form-panel {
+    width: 100%;
+    min-height: 100vh;
+    padding: var(--space-6);
+    background-position: center;
+  }
+
+  .form-card {
+    max-width: 100%;
+    padding: var(--space-8) var(--space-6) var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+
+  .form-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .social-login {
+    flex-wrap: wrap;
+  }
+
+  .btn-social-google {
+    width: 100%;
+    flex: unset;
+  }
+
+  .input-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .btn-submit {
+    width: 100%;
+  }
+}
+
+/* Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .auth-hero {
+    width: 45%;
+  }
+
+  .auth-form-panel {
+    width: 55%;
+    padding: var(--space-6);
+  }
+
+  .form-card {
+    max-width: 420px;
+    padding: var(--space-8) var(--space-6);
+  }
+
+  .form-title {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+/* Large screens (> 1440px) */
+@media (min-width: 1440px) {
+  .form-card {
+    max-width: 500px;
+    padding: var(--space-12) var(--space-12) var(--space-10);
+  }
+}
